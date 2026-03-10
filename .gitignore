@@ -60,6 +60,7 @@ typings/
 # next.js build output
 .next
 
+.vs/
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
