@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Rome",
+    "length": "7 days",
+    "resort": "Hotel Roma",
+    "perPerson": "$1800",
+    "description": "Rome getaway: Explore historic landmarks and cuisine.",
+    "image": "/images/reef1.jpg"
+  },
+  {
+    "name": "Paris",
+    "length": "5 days",
+    "resort": "Paris Central Hotel",
+    "perPerson": "$2100",
+    "description": "Paris escape: Museums, cafes, and iconic sights.",
+    "image": "/images/reef2.jpg"
+  },
+  {
+    "name": "Orlando",
+    "length": "6 days",
+    "resort": "Sunshine Resort",
+    "perPerson": "$1600",
+    "description": "Orlando adventure with attractions and entertainment.",
+    "image": "/images/reef3.jpg"
+  }
+]
