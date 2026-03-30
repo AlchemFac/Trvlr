@@ -1,27 +1,50 @@
-const fs = require('fs');
-const path = require('path');
+require('./app_api/models/db');
 const mongoose = require('mongoose');
-require('./app_server/models/db');
-const Trip = require('./app_server/models/travlr');
+const Trip = mongoose.model('trips');
 
-const tripsPath = path.join(__dirname, 'trips.json');
-
-fs.readFile(tripsPath, 'utf8', async (err, data) => {
-  if (err) {
-    console.error('Error reading trips.json:', err);
-    process.exit(1);
+const data = [
+  {
+    code: 'NEC',
+    name: 'Northeast Coast',
+    length: '4 nights / 5 days',
+    start: '2026-05-15',
+    resort: 'Oceanview Resort',
+    perPerson: '$799',
+    image: 'northeast-coast.jpg',
+    description: 'Experience the northeast coastline with scenic views, guided tours, and local cuisine.'
+  },
+  {
+    code: 'SWD',
+    name: 'Southwest Desert',
+    length: '3 nights / 4 days',
+    start: '2026-06-10',
+    resort: 'Desert Oasis Lodge',
+    perPerson: '$699',
+    image: 'southwest-desert.jpg',
+    description: 'Explore desert landscapes, hiking trails, and sunset excursions in the southwest.'
+  },
+  {
+    code: 'MNT',
+    name: 'Mountain Escape',
+    length: '5 nights / 6 days',
+    start: '2026-07-01',
+    resort: 'Summit Peaks Retreat',
+    perPerson: '$999',
+    image: 'mountain-escape.jpg',
+    description: 'Enjoy mountain scenery, outdoor adventure, and relaxing accommodations.'
   }
+];
 
+async function seedDB() {
   try {
-    const trips = JSON.parse(data);
-
     await Trip.deleteMany({});
-    await Trip.insertMany(trips);
-
-    console.log('Trips collection seeded successfully');
-    mongoose.connection.close();
-  } catch (error) {
-    console.error('Error seeding database:', error);
+    await Trip.insertMany(data);
+    console.log('Database seeded');
+  } catch (err) {
+    console.error(err);
+  } finally {
     mongoose.connection.close();
   }
-});
+}
+
+seedDB();
