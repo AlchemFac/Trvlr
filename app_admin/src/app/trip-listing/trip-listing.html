@@ -1,0 +1,7 @@
+<h2>Trip Listing</h2>
+
+<p><a routerLink="/add-trip">Add New Trip</a></p>
+
+<div *ngFor="let trip of trips">
+  <app-trip-card [trip]="trip"></app-trip-card>
+</div>

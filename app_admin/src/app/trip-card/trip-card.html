@@ -1,0 +1,15 @@
+<div style="border: 1px solid #ccc; padding: 12px; margin: 12px 0; border-radius: 8px;">
+  <h3>{{ trip.name }}</h3>
+  <p><strong>Code:</strong> {{ trip.code }}</p>
+  <p><strong>Length:</strong> {{ trip.length }}</p>
+  <p><strong>Start:</strong> {{ trip.start | date }}</p>
+  <p><strong>Resort:</strong> {{ trip.resort }}</p>
+  <p><strong>Price:</strong> {{ trip.perPerson }}</p>
+  <p>{{ trip.description }}</p>
+  <p>
+    <a [routerLink]="['/edit-trip', trip.code]">Edit</a>
+  </p>
+  <p>
+    <button (click)="onDelete()">Delete</button>
+  </p>
+</div>

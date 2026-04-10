@@ -1,0 +1,47 @@
+<h2>Add Trip</h2>
+
+<form (ngSubmit)="onSubmit()">
+  <p>
+    <label>Code:</label><br>
+    <input type="text" [(ngModel)]="trip.code" name="code" required>
+  </p>
+
+  <p>
+    <label>Name:</label><br>
+    <input type="text" [(ngModel)]="trip.name" name="name" required>
+  </p>
+
+  <p>
+    <label>Length:</label><br>
+    <input type="text" [(ngModel)]="trip.length" name="length" required>
+  </p>
+
+  <p>
+    <label>Start:</label><br>
+    <input type="date" [(ngModel)]="trip.start" name="start" required>
+  </p>
+
+  <p>
+    <label>Resort:</label><br>
+    <input type="text" [(ngModel)]="trip.resort" name="resort" required>
+  </p>
+
+  <p>
+    <label>Price:</label><br>
+    <input type="text" [(ngModel)]="trip.perPerson" name="perPerson" required>
+  </p>
+
+  <p>
+    <label>Image:</label><br>
+    <input type="text" [(ngModel)]="trip.image" name="image">
+  </p>
+
+  <p>
+    <label>Description:</label><br>
+    <textarea [(ngModel)]="trip.description" name="description" rows="4" required></textarea>
+  </p>
+
+  <button type="submit">Add Trip</button>
+</form>
+
+<p>{{ message }}</p>
