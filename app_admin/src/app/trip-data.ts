@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -10,6 +10,14 @@ export class TripDataService {
 
   constructor(private http: HttpClient) {}
 
+  private getAuthHeaders(): HttpHeaders {
+    const token = localStorage.getItem('travlr-token');
+
+    return new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+  }
+
   getTrips(): Observable<any[]> {
     return this.http.get<any[]>(this.apiURL);
   }
@@ -19,14 +27,20 @@ export class TripDataService {
   }
 
   addTrip(trip: any): Observable<any> {
-    return this.http.post<any>(this.apiURL, trip);
+    return this.http.post<any>(this.apiURL, trip, {
+      headers: this.getAuthHeaders()
+    });
   }
 
   updateTrip(tripCode: string, trip: any): Observable<any> {
-    return this.http.put<any>(`${this.apiURL}/${tripCode}`, trip);
+    return this.http.put<any>(`${this.apiURL}/${tripCode}`, trip, {
+      headers: this.getAuthHeaders()
+    });
   }
 
   deleteTrip(tripCode: string): Observable<any> {
-    return this.http.delete<any>(`${this.apiURL}/${tripCode}`);
+    return this.http.delete<any>(`${this.apiURL}/${tripCode}`, {
+      headers: this.getAuthHeaders()
+    });
   }
 }
